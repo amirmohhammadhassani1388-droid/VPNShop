@@ -1,0 +1,88 @@
+from telegram import Update, ReplyKeyboardMarkup
+from telegram.ext import (
+    Application,
+    CommandHandler,
+    MessageHandler,
+    ContextTypes,
+    filters,
+)
+
+TOKEN ="8940226217:AAE-V5-2H0Py7HVBzpIAH1NgL34DtB2S9QY"
+
+CARD_NUMBER = "6037-xxxx-xxxx-xxxx"
+SUPPORT_ID = "@amirmohhammadhassani"
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    keyboard = [
+        ["🛒 خرید VPN"],
+        ["📞 پشتیبانی"]
+    ]
+
+    await update.message.reply_text(
+        "🌹 به فروشگاه VPN خوش آمدید.\n\n"
+        "لطفاً یکی از گزینه‌های زیر را انتخاب کنید.",
+        reply_markup=ReplyKeyboardMarkup(
+            keyboard,
+            resize_keyboard=True
+        )
+    )
+
+async def message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = update.message.text
+
+    if text == "🛒 خرید VPN":
+        keyboard = [
+            ["20 گیگ"],
+            ["50 گیگ"],
+            ["100 گیگ"],
+            ["🔙 بازگشت"]
+        ]
+
+        await update.message.reply_text(
+            "پلن موردنظر را انتخاب کنید:",
+            reply_markup=ReplyKeyboardMarkup(
+                keyboard,
+                resize_keyboard=True
+            )
+        )
+
+    elif text == "20 گیگ":
+        await update.message.reply_text(
+            f"💳 شماره کارت:\n{CARD_NUMBER}\n\n"
+            "💰 مبلغ: 200,000 تومان\n\n"
+            " و به این آیدی پس از واریز، عکس رسید را ارسال کنید.@amirmohhammadhassani"
+        )
+
+    elif text == "50 گیگ":
+        await update.message.reply_text(
+            f"💳 شماره کارت:\n{CARD_NUMBER}\n\n"
+            "💰 مبلغ: 450,000 تومان\n\n"
+            "پس از واریز، عکس رسید را ارسال کنید."
+        )
+
+    elif text == "100 گیگ":
+        await update.message.reply_text(
+            f"💳 شماره کارت:\n{CARD_NUMBER}\n\n"
+            "💰 مبلغ: 800,000 تومان\n\n"
+            "پس از واریز، عکس رسید را ارسال کنید."
+        )
+
+    elif text == "📞 پشتیبانی":
+        await update.message.reply_text(
+            f"آیدی پشتیبانی:\n{SUPPORT_ID}"
+        )
+
+    elif text == "🔙 بازگشت":
+        await start(update, context)
+
+def main():
+    app = Application.builder().token(TOKEN).build()
+
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(MessageHandler(filters.TEXT, message))
+
+    print("ربات اجرا شد...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
